@@ -2,8 +2,18 @@
 
 基于 **Three.js (WebGL2 GLSL ES 3.00)** 与 **MediaPipe Hands** 构建的互动 3D 星河粒子圣诞树，融合螺旋生长开场动画、多主题切换、可编辑冬日祝福与粒子文字烟花、内置圣诞音乐与真实烟花音效、3D 圆形流金照片画廊、二维码分享与摄像头手势交互。
 
-- **在线体验（GitHub Pages）**：https://zwxll.github.io/galaxy-christmas-tree/
+- **在线体验（本项目部署）**：https://wwsunshine.github.io/galaxy-christmas-tree/
+- **上游原项目**：https://github.com/zwxll/galaxy-christmas-tree （原作者站点：https://zwxll.github.io/galaxy-christmas-tree/）
 - **抖音教程与作者主页**：抖音号 **`Vvxxx1223`**（抖音主页有详细使用教程视频）
+
+## 本副本的改动（加载提速）
+
+- **构建拆包**：`three` / `@mediapipe` / `qrcode` 独立成 chunk，首屏 6 个文件并行下载，三方库单独长缓存。
+- **首屏 CSS 内联**：构建后自动把样式表内联进 `index.html`，少一次阻塞渲染的请求。
+- **补 favicon**：消除一次 404 请求。
+- **部署走 `gh-pages` 分支**：GitHub Actions 每次推送自动构建发布，产物同时可被 jsDelivr 之类 CDN 拉取。
+
+> 说明：`cdn.jsdelivr.net` 对 `.html` 强制返回 `text/plain`，因此只能作为静态资源 CDN，不能直接当网页入口用。
 
 ## 效果预览
 
